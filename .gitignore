@@ -1,0 +1,23 @@
+# Keep local settings, backups and private exports out of source control.
+.env
+.env.*
+*.key
+*.pem
+*.p12
+*.crx
+*.zip
+*.bak
+*.log
+*.tmp
+*.sqlite*
+*.db
+*.json
+!Extension/manifest.json
+*rompt*ibrary*.md
+[Bb]ackups/
+[Ee]xports/
+[Rr]eports/
+[Dd]ownloads/
+node_modules/
+.DS_Store
+Thumbs.db

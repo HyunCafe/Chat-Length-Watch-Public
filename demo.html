@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<title>Chat Length Watch · Handoff demo</title>
+<link rel="icon" href="Extension/icons/icon48.png">
+<style>
+body{margin:0;background:#f4f7fa}main{max-width:856px;margin:0 auto;padding:clamp(12px,4vw,42px)}
+</style>
+<style id="demo-style">
+#watch{font:16px/1.55 "Open Sans",system-ui,sans-serif;color:#203449}
+#watch *{box-sizing:border-box}#watch header{display:flex;align-items:center;color:#284663;font-size:14px;font-weight:650;margin-bottom:30px}
+#watch header img{margin:0 12px 0 0;width:36px;border-radius:9px}
+#watch header span{margin-left:auto;color:#006558;font-size:12px;letter-spacing:1px}
+#watch h1{font-size:clamp(26px,4vw,36px);line-height:1.18;letter-spacing:-1px;margin:0;color:#0b1a31}
+#watch p{margin:12px 0}#watch .screen{background:#0a1726;color:white;border-radius:20px;padding:clamp(20px,5vw,40px);margin-top:24px;box-shadow:0 8px 22px #14254714;}
+#watch .screen h2{margin:0 0 28px;border:0;font-size:clamp(22px,3.8vw,31px);line-height:1.2;letter-spacing:-.7px;padding:0;color:white}
+#watch .screen h2 span{color:#8fc7ff;float:right}#watch .details{color:#b6c7db;font-size:14px;margin:0 0 4px}
+#watch .measure{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;margin:22px 0 7px;font-size:16px}
+#watch .measure span{color:#c6d4e4;font-size:14px;font-variant-numeric:tabular-nums}
+#watch .track{overflow:hidden;height:13px;background:#304056;border-radius:7px}
+#watch .track span{display:block;height:100%;border-radius:7px;background:#57d6ae}
+#watch #turn-fill{background:#88afff}#watch #result{border-top:1px solid #314258;padding-top:18px;margin:28px 0 0;color:#deedff;min-height:68px}
+#watch .controls{display:flex;flex-wrap:wrap;margin:15px -5px 4px}
+#watch button,#watch select{min-height:44px;border-radius:9px;border:1px solid #9eb0c5;line-height:1.25;font-family:inherit;font-size:15px;font-weight:600;cursor:pointer;padding:10px 15px;color:#102846;background:white;margin:5px}
+#watch #add{background:#104fb2;color:white;border-color:#104fb2}#watch button:disabled{opacity:.55;cursor:default}
+#watch button:hover:enabled{box-shadow:0 2px 6px #10284625}#watch :focus{outline:3px solid #008473;outline-offset:2px}
+#watch label{font-weight:600;font-size:15px}#watch .foot{margin-top:19px;border-top:1px solid #cfdae6;padding-top:16px;font-size:14px;color:#41566c}
+@media(max-width:550px){#watch .measure{display:block}#watch .measure span{display:block}#watch .screen h2 span{display:block;float:none;margin-bottom:6px}#watch .controls button{flex:1 1 auto}#watch header span{letter-spacing:0}}
+</style>
+</head>
+<body>
+<main>
+<section id="watch" aria-labelledby="demo-title">
+<header><img src="Extension/icons/icon48.png" alt="" width="36" height="36">Chat Length Watch<span>OFFLINE DEMO</span></header>
+<h1 id="demo-title">When would you pause this chat?</h1>
+<p>Start with 132 fictional exchanges. Show a few again, then add 31 new ones. Watch which bar triggers the next reminder.</p>
+<div class="screen" role="status" aria-live="polite" aria-atomic="true">
+<p class="details" id="driver">Sample conversation</p>
+<h2><span id="percent"></span><b id="signal">Waiting for the estimator</b></h2>
+<div class="measure">Estimated visible tokens <span id="text-value"></span></div>
+<div class="track"><span id="text-fill"></span></div>
+<div class="measure">User turns <span id="turn-value"></span></div>
+<div class="track"><span id="turn-fill"></span></div>
+<p id="result">If the demo does not start, extract the whole ZIP and open demo.html with JavaScript enabled. No reading is available yet.</p>
+</div>
+<div class="controls">
+<button id="repeat" disabled>Show last 8 again</button>
+<button id="add" disabled>Add 31 turns</button>
+<button id="reset" disabled>Reset</button>
+</div>
+<label for="budget">Planning budget</label>
+<select id="budget" disabled><option value="180">180 turns</option><option value="200">200 turns</option></select>
+<p>At 70% the reminder says “Consider handoff.” At 90% it says “Prepare handoff.” Change the budget after adding turns. The conversation stays the same.</p>
+<p class="foot">This example uses the extension's estimator and message matching with generated text and IDs. The page and conversation are simulated. No account, network request or saved data is needed. The meter cannot see how much context a model retains.</p>
+</section>
+</main>
+<script src="Extension/core.js"></script>
+<script src="docs/demo.js"></script>
+</body>
+</html>

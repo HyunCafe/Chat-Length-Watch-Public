@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Chat Length Watch — Options</title>
+  <link rel="stylesheet" href="options.css">
+  <script src="core.js" defer></script>
+  <script src="prompt-library.js" defer></script>
+  <script src="organizer.js" defer></script>
+  <script src="options.js" defer></script>
+</head>
+<body>
+  <main>
+    <header>
+      <h1><img src="icons/icon48.png" width="32" height="32" alt="">Chat Length Watch</h1>
+    </header>
+    <nav aria-label="On this page" class="sections">
+        <a href="#shortcut-heading">Shortcuts</a><a href="#export-heading">Backups</a>
+        <a href="#library-heading">Markdown library</a><a href="#import-heading">Restore</a>
+        <a href="#usage-heading">Usage summary</a><a href="#research-heading">Handoff research</a>
+    </nav>
+    <section aria-labelledby="shortcut-heading">
+      <h2 id="shortcut-heading">Prompt shortcuts</h2>
+      <p class="intro">In ChatGPT or Gemini, type <kbd>//</kbd> and press <kbd>Tab</kbd> to browse. Or type a command and press <kbd>Tab</kbd>. Review the draft before sending.</p>
+      <div class="actions" id="view-bar">
+        <button type="button" id="all-view" aria-pressed="true">All shortcuts</button>
+        <button type="button" id="group-view" aria-pressed="false">Groups</button>
+        <button type="button" id="shortcut-add" disabled>+ Add shortcut</button>
+      </div>
+      <fieldset id="organizer" disabled hidden aria-label="Shortcut groups">
+        <div class="board-tools">
+          <input type="text" id="find-prompt" placeholder="Search commands, prompts or tags" aria-label="Search shortcuts">
+          <select id="show-prompts" aria-label="Filter or sort each group">
+            <option value="manual">Manual order</option><option value="stars">★ Favorites</option>
+            <option value="recent">Last used</option><option value="frequent">Most used</option><option value="unused">Never used</option>
+          </select>
+          <button type="button" id="new-group">+ Group</button>
+        </div>
+        <p class="detail" id="board-help"></p>
+        <div id="columns"></div>
+      </fieldset>
+      <div class="editor-layout" id="list-view">
+        <div class="command-index">
+          <div class="index-heading"><span id="commands-label">Commands</span><span id="shortcut-count"></span></div>
+          <fieldset id="shortcut-choices" aria-labelledby="commands-label" disabled></fieldset>
+          <select id="shortcut-index" aria-labelledby="commands-label" aria-controls="shortcut-list" disabled></select>
+        </div>
+        <div class="editor">
+          <div id="shortcut-list"></div>
+          <p id="shortcut-empty" hidden>No shortcuts yet. Choose Add shortcut to create one.</p>
+          <fieldset id="details" disabled hidden aria-label="Organization">
+            <div class="board-tools">
+              <label>Group<select id="pick-group"></select></label>
+              <label>Tags<input id="prompt-tags" type="text" maxlength="250" placeholder="e.g. recall, exam"></label>
+              <button type="button" id="star-prompt" aria-pressed="false">☆ Favorite</button>
+            </div>
+            <label>Short description<input id="prompt-description" type="text" maxlength="250" placeholder="Optional preview for the board and picker"></label>
+            <p id="prompt-usage" class="detail"></p>
+          </fieldset>
+        </div>
+      </div>
+      <div class="actions shortcut-actions">
+        <button id="shortcut-save" type="button" disabled>Save changes</button>
+        <button id="shortcut-reload" type="button">Reload</button>
+        <button id="shortcut-remove" type="button" disabled>Remove shortcut</button>
+      </div>
+      <p id="shortcut-status" role="status">Loading shortcuts…</p>
+      <p class="detail">Save applies to both views. Counts start with this update and measure successful draft expansions. The same shortcuts work on both sites. Gemini support is experimental.</p>
+      <details>
+        <summary>Shortcut backup and restore</summary>
+        <p class="detail">Save a private copy of prompts, groups, favorites, descriptions, tags and usage together. Tracking backups and Markdown still include only the command and prompt for each shortcut.</p>
+        <div class="actions"><button id="board-export" type="button">Export shortcut backup</button><button id="board-import" type="button">Restore shortcuts…</button></div>
+        <input id="board-file" type="file" hidden accept=".json,application/json">
+      </details>
+    </section>
+    <section aria-labelledby="export-heading">
+      <h2 id="export-heading">Tracking backup</h2>
+      <p>Back up readings, settings and shortcuts. The file includes chat IDs and your prompts. Keep it private.</p>
+      <p id="current">Checking local history…</p>
+      <button id="export" type="button">Export tracking backup (.json)</button>
+      <p id="status" role="status"></p>
+      <hr>
+      <h3 id="library-heading">Markdown prompt library</h3>
+      <p class="detail">Download a copy, or link a file to refresh it with each tracking backup. Use a dedicated Markdown file for this link.</p>
+      <div class="actions shortcut-actions">
+        <button id="library-link" type="button" disabled>Link Markdown file</button>
+        <button id="library-unlink" type="button" disabled>Unlink file</button>
+        <button id="library-download" type="button">Download Markdown</button>
+      </div>
+      <p id="library-status" role="status" aria-live="polite">No file linked. Checking browser support…</p>
+    </section>
+    <section aria-labelledby="import-heading">
+      <h2 id="import-heading">Restore a tracking backup</h2>
+      <p>Restore replaces this browser’s readings, settings and any shortcuts included in the backup. Local groups and counts follow matching commands only. Export a shortcut backup first to keep everything.</p>
+      <label for="file">Tracking backup (.json)</label>
+      <input id="file" type="file" accept=".json,application/json">
+      <p id="preview" aria-live="polite"></p>
+      <div id="restore-actions" hidden>
+        <label for="confirmation">Type <strong>REPLACE</strong> to confirm</label>
+        <input id="confirmation" type="text" autocomplete="off" spellcheck="false" disabled>
+        <button id="import" type="button" disabled>Replace local data</button>
+      </div>
+      <p id="import-status" role="status"></p>
+      <details><summary>Restore details</summary>
+        <p class="detail">Use this extension version or newer in the receiving browser. Restore keeps chat IDs and readings from the file. Backups without shortcuts preserve your current shortcuts. Refresh open ChatGPT tabs afterward.</p>
+      </details>
+    </section>
+    <section aria-labelledby="usage-heading">
+      <h2 id="usage-heading">Usage summary</h2>
+      <p>Total estimated tokens and turns observed in this browser. The export omits chat IDs, titles, prompts and timestamps.</p>
+      <p id="usage-current"></p>
+      <button id="usage-refresh" type="button">Refresh numeric summary</button>
+      <button id="usage-export" type="button" disabled>Export numeric summary (.json)</button>
+      <p id="usage-status" role="status"></p>
+      <details><summary>What do the totals mean?</summary>
+        <p class="detail">The JSON retains historical groupings for comparison. Conversations without an older label appear under Unknown. The totals may miss older messages. They estimate visible text and eligible timing. Daily usage, API billing, retained reasoning and replayed context are unknown.</p>
+      </details>
+    </section>
+    <section aria-labelledby="research-heading">
+      <h2 id="research-heading">Handoff research</h2>
+      <p>Record warning outcomes locally from your next observed turn. Recording also checks recognized English length notices in the foreground and visible chat titles for Degraded-C and Degraded-M.</p>
+      <label for="research-enabled"><input id="research-enabled" type="checkbox"> Enable local recording</label>
+      <details><summary>What gets recorded?</summary>
+        <p class="detail">The first 512 samples plus eight recent samples per chat. Later eligible forecasts roll forward, preserving the reading before each recorded outcome. Gaps are flagged. Exports include random case IDs, hourly timestamps, text estimates by speaker or tool, model, effort and speed when exposed at send, eligible waits, and the clock, rate and estimate for linked replies. Comparisons use the first checkpoint of each kind per chat in each group. A research-only comparison checks for a doubling of median Worked seconds over matching exchanges. Checkpoints record the planning budget in effect at the time. Older session labels stay separate. A reply first seen on return can have a displayed clock. Reports omit transcripts, message IDs and URLs.</p>
+        <p class="detail">Use Degradation noticed in the chat panel when quality drops and you keep going. The export compares available prior forecasts at that checkpoint and at a later recorded length block. It includes the turn gap and approximate elapsed minutes, including time away. A renamed title classifies a chat later. If a length notice is missed, choose Length blocked at the time of the block.</p>
+      </details>
+      <p id="research-current" role="status" aria-live="polite">Checking research setting…</p>
+      <button id="research-export" type="button" disabled>Export numerical research (.json)</button>
+      <p class="detail">Timing and activity can reveal usage patterns. Review before sharing.</p>
+      <details><summary>Review and label chats</summary>
+        <button id="research-refresh" type="button">Refresh research cases</button>
+        <p id="research-scan" class="detail"></p>
+        <label for="research-case">Recorded chat (titles stay private)</label>
+        <p class="detail">Labels classify chats. Clearing a label keeps timed events. Exclude an incorrect block to remove it from comparisons while retaining the original evidence.</p>
+        <select id="research-case" disabled><option value="">No recorded conversations</option></select>
+        <div class="actions"><button id="research-mark-c" type="button" disabled>Mark forced closure (C)</button>
+          <button id="research-mark-m" type="button" disabled>Mark manual handoff (M)</button>
+          <button id="research-mark-ongoing" type="button" disabled>Clear label only</button>
+          <button id="research-correct-closure" type="button" hidden>Exclude incorrect block</button></div>
+        <p class="detail">Use C only after an explicit length block. Your choice overrides a title match. To find more matches, refresh a ChatGPT tab and scroll its sidebar.</p>
+      </details>
+      <p id="research-status" role="status"></p>
+      <details class="manage"><summary>Delete research data</summary>
+      <label for="research-confirm">To delete <em>only research records</em> (not your tracked history), type <strong>DELETE RESEARCH</strong>:</label>
+      <input id="research-confirm" type="text" spellcheck="false" autocomplete="off" placeholder="DELETE RESEARCH">
+      <button id="research-clear" type="button" disabled>Delete research records</button>
+      </details>
+    </section>
+
+  </main>
+</body>
+</html>

@@ -1,0 +1,163 @@
+:root {
+  color-scheme: light dark;
+  --page: #f4f6fa;
+  --panel: #fff;
+  --inset: #f3f5f9;
+  --field: #fff;
+  --text: #192332;
+  --muted: #526174;
+  --line: #d4dae3;
+  --control: #8491a3;
+  --accent: #265fa6;
+  --on-accent: #fff;
+  --selected: #dfecff;
+  --danger: #963c43;
+  --disabled: #e6eaf0;
+  --disabled-text: #5c6877;
+  --mono: ui-monospace, Consolas, "Liberation Mono", monospace;
+  font: 100%/1.55 "Segoe UI", system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --page: #13171e;
+    --panel: #1c222c;
+    --inset: #171d26;
+    --field: #141a22;
+    --text: #edf1f7;
+    --muted: #b1bdcc;
+    --line: #35404f;
+    --control: #68788c;
+    --accent: #97c0ff;
+    --on-accent: #102644;
+    --selected: #273c57;
+    --danger: #e9a7ac;
+    --disabled: #2b3441;
+    --disabled-text: #a0aeba;
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0; color: var(--text); background: var(--page); }
+main { max-width: 69rem; margin: 0 auto; padding: clamp(1rem, 3vw, 2.25rem) clamp(.75rem, 3vw, 2rem) 5rem; }
+h1, h2, h3, p, fieldset { margin: 0; }
+h1, h2, h3 { line-height: 1.2; }
+h1 { display: flex; align-items: center; gap: .65rem; font-size: clamp(1.4rem, 2.8vw, 1.85rem); letter-spacing: -.035em; }
+h1 img { border-radius: .45rem; }
+.sections { display: flex; flex-wrap: wrap; gap: .15rem; margin: .8rem 0 1.15rem; padding: .35rem 0; border-bottom: 1px solid var(--line); background: var(--page); z-index: 2; }
+.sections a { display: inline-flex; align-items: center; min-height: 2.5rem; padding: .35rem .7rem; border-radius: .4rem; color: var(--muted); text-decoration: none; font-size: .875rem; font-weight: 600; }
+.sections a:hover { background: var(--inset); color: var(--text); text-decoration: underline; }
+.sections a[aria-current] { color: var(--accent); background: var(--selected); box-shadow: inset 0 -2px var(--accent); }
+h2, h3 { scroll-margin-top: 1rem; }
+@media (min-width: 56rem) {
+  .sections { position: sticky; top: 0; }
+  html { scroll-padding-top: 3.5rem; }
+  h2, h3 { scroll-margin-top: .5rem; }
+}
+section { background: var(--panel); border: 1px solid var(--line); border-radius: .85rem; padding: clamp(1rem, 2.7vw, 1.75rem); margin: 0 0 1rem; }
+h2 { font-size: clamp(1.25rem, 2.2vw, 1.55rem); letter-spacing: -.025em; }
+h3 { font-size: 1.15rem; }
+p { margin: .55rem 0 .8rem; max-width: 80ch; }
+.intro, .detail, [role=status] { color: var(--muted); }
+.intro { margin-bottom: 1.35rem; }
+.detail, [role=status] { font-size: .875rem; overflow-wrap: anywhere; }
+section > :last-child { margin-bottom: 0; }
+section > .editor-layout + .detail { border-top: 1px solid var(--line); padding-top: .8rem; margin-top: 1rem; max-width: none; }
+hr { border: 0; border-top: 1px solid var(--line); margin: 1.4rem 0; }
+kbd { font: 600 .88em var(--mono); background: var(--inset); border: 1px solid var(--control); border-radius: .25rem; padding: .05em .36em; }
+label { display: block; margin: .9rem 0 .35rem; }
+input, select, textarea, button { font: inherit; }
+input[type=text], input[type=file], select, textarea {
+  display: block; min-width: 0; max-width: 100%; width: 100%; margin: .35rem 0 .85rem; padding: .55rem .75rem;
+  border: 1px solid var(--control); border-radius: .45rem; color: var(--text); background: var(--field);
+}
+input[type=text], select { min-height: 2.65rem; }
+#confirmation, #research-confirm { max-width: 24rem; }
+input[type=checkbox] { accent-color: var(--accent); }
+button { max-width: 100%; min-height: 2.55rem; padding: .45rem .9rem; cursor: pointer; border: 1px solid var(--control); border-radius: .45rem; color: var(--text); background: var(--panel); font-size: .9rem; font-weight: 600; overflow-wrap: anywhere; }
+button:hover:enabled { background: var(--inset); border-color: var(--accent); }
+button:disabled { color: var(--disabled-text); background: var(--disabled); border-color: var(--line); cursor: default; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.actions { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; margin: .8rem 0 .35rem; }
+.editor-layout { display: grid; grid-template-columns: minmax(11rem, 13.5rem) minmax(0, 1fr); align-items: start; gap: clamp(1rem, 2.7vw, 2rem); }
+.editor, .command-index, .shortcut-row { min-width: 0; }
+.command-index { background: var(--inset); border: 1px solid var(--line); border-radius: .65rem; padding: .65rem; }
+.index-heading { display: flex; align-items: baseline; justify-content: space-between; gap: .5rem; padding: .18rem .45rem .58rem; font-weight: 650; }
+#shortcut-count { color: var(--muted); font-size: .8rem; font-variant-numeric: tabular-nums; font-weight: 500; }
+#shortcut-choices { position: relative; border: 0; padding: .2rem; min-width: 0; max-height: 27rem; overflow-y: auto; }
+#shortcut-choices:empty { display: none; }
+#shortcut-choices label { position: relative; display: block; margin: .08rem 0; cursor: pointer; }
+#shortcut-choices input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+#shortcut-choices span { display: block; padding: .47rem .6rem; border-inline-start: 3px solid transparent; border-radius: .3rem; color: var(--muted); font: .9rem/1.4 var(--mono); overflow-wrap: anywhere; }
+#shortcut-choices label:hover span { color: var(--text); background: var(--panel); }
+#shortcut-choices input:checked + span { color: var(--accent); background: var(--selected); border-inline-start-color: var(--accent); font-weight: 700; }
+#shortcut-choices input:focus-visible + span { outline: 2px solid var(--accent); outline-offset: 1px; }
+#shortcut-index { display: none; font-family: var(--mono); }
+#shortcut-add { margin-inline-start: auto; }
+.shortcut-row { padding: 0; border: 0; }
+.shortcut-row legend { padding: 0; font: 650 1.15rem/1.3 var(--mono); overflow-wrap: anywhere; }
+.shortcut-row label { color: var(--muted); font-size: .875rem; font-weight: 600; }
+.shortcut-row input[type=text] { max-width: 28rem; font: 1rem/1.45 var(--mono); }
+.shortcut-row textarea { font: 400 1rem/1.6 "Segoe UI", system-ui, sans-serif; padding: .75rem .9rem; min-height: clamp(14rem, 33vh, 22rem); resize: vertical; }
+#shortcut-save:enabled { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
+#shortcut-save:hover:enabled { text-decoration: underline; }
+#shortcut-remove { margin-inline-start: auto; color: var(--danger); border-color: transparent; background: transparent; }
+#shortcut-remove:hover:enabled { text-decoration: underline; }
+#shortcut-remove:disabled { color: var(--disabled-text); }
+#shortcut-status { margin: .55rem 0 0; }
+[role=status]:empty { display: none; }
+[role=status].error { color: var(--danger); font-weight: 600; }
+@media (max-width: 40rem) {
+  .editor-layout { grid-template-columns: minmax(0, 1fr); }
+  .command-index { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: .4rem .6rem; }
+  .index-heading { grid-column: 1 / -1; padding: 0; }
+  #shortcut-choices { display: none; }
+  #shortcut-index { display: block; margin: 0; }
+  #shortcut-add { width: auto; margin: 0; }
+  .sections a { padding-inline: .5rem; }
+}
+@media (forced-colors: active) {
+  .sections a[aria-current] { outline: 1px solid Highlight; }
+  #shortcut-choices input:checked + span { border-inline-start-color: Highlight; text-decoration: underline; }
+  #shortcut-choices input:focus-visible + span, :focus-visible { outline-color: Highlight; }
+}
+
+section details { margin: .65rem 0; }
+section summary { cursor: pointer; padding: .45rem 0; font-weight: 600; }
+.manage { border-top: 1px solid var(--line); }
+.manage summary, #research-clear:enabled { color: var(--danger); }
+.shortcut-row [aria-invalid=true] { border-color: var(--danger); outline: 2px solid var(--danger); outline-offset: 1px; }
+
+#preview:empty, #usage-current:empty, #research-scan:empty { display: none; }
+
+.prompt-length { display: block; font-weight: 400; font-variant-numeric: tabular-nums; margin-top: .35rem; }
+
+/* Shortcut views share the same draft and save controls. */
+[hidden] { display: none !important; }
+#details, #organizer { border: 0; min-width: 0; padding: 0; }
+#details { margin-top: .75rem; border-top: 1px solid var(--line); padding-top: .7rem; }
+#details label { font-size: .875rem; color: var(--muted); font-weight: 600; margin: 0; }
+#details input, #details select { font-weight: 400; }
+#view-bar { margin: .9rem 0 1.1rem; }
+button[aria-pressed=true] { color: var(--accent); background: var(--selected); border-color: var(--accent); }
+.board-tools { display: flex; align-items: end; gap: .6rem; flex-wrap: wrap; margin-bottom: .75rem; }
+.board-tools > :is(label,input,select) { flex: 1 1 12rem; min-width: 0; }
+.board-tools :is(input[type=text],select) { margin: .25rem 0 0; }
+#find-prompt { flex-grow: 2; }
+#columns { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,18rem),1fr)); gap: .8rem; margin-top: .8rem; }
+.column { min-width: 0; padding: .6rem; background: var(--inset); border: 1px solid var(--line); border-radius: .8rem; }
+.column.over { outline: 2px dashed var(--accent); }
+.col-head, .card-top, .card-foot { display: flex; align-items: center; gap: .15rem; }
+#columns button { min-height: 1.9rem; border: 0; padding: .19rem .42rem; background: transparent; font-size: 1.1rem; }
+#columns button:hover:enabled { background: var(--selected); color: var(--accent); }
+#columns .col-title, #columns .card-name { flex: 1; font-size: .9rem; text-align: left; min-width: 0; }
+#columns .card-name { color: var(--accent); font: 600 .92rem/1.35 var(--mono); }
+.col-head small { padding-inline: .35rem; color: var(--muted); }
+.prompt-card { border-radius: .6rem; border: 1px solid var(--line); padding: .32rem .4rem; margin-top: .48rem; background: var(--panel); }
+.prompt-card[draggable=true] { cursor: grab; }
+.prompt-card p { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; margin: .18rem .42rem; font-size: .83rem; color: var(--muted); overflow-wrap: anywhere; }
+.card-foot small, .drop-note { flex: 1; color: var(--muted); font-size: .76rem; margin-inline-start: .42rem; }
+.card-foot { min-height: 1.9rem; }
+#columns .card-foot button { font-size: .75rem; color: var(--muted); }
+#columns .card-foot button:disabled { opacity: .5; }
+.drop-note { display: block; padding: 1rem 0; text-align: center; }
+#shortcut-status + .detail { margin: .55rem 0; }
+#shortcut-heading ~ details summary { cursor: pointer; color: var(--accent); font-weight: 600; }
