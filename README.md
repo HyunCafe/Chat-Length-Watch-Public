@@ -2,11 +2,11 @@
 <h1 align="center">Chat Length Watch</h1>
 <p align="center"><strong>Know when to pause a long ChatGPT session and capture what worked.</strong></p>
 <p align="center"><strong>Public source and offline demo · v0.5.89</strong></p>
-<p align="center"><a href="#try-the-demo">Try the demo</a> &nbsp; · &nbsp; <a href="#feature-tour">Feature tour</a> &nbsp; · &nbsp; <a href="#prompt-shortcuts">Public shortcuts</a> &nbsp; · &nbsp; <a href="#verification">Verification</a></p>
+<p align="center"><a href="#try-the-demo">Try the demo</a> &nbsp; · &nbsp; <a href="#feature-tour">Feature tour</a> &nbsp; · &nbsp; <a href="#insights">Insights preview</a> &nbsp; · &nbsp; <a href="#prompt-shortcuts">Public shortcuts</a> &nbsp; · &nbsp; <a href="#verification">Verification</a></p>
 
-**Private development preview · v0.5.91**
+**Private development preview · [v0.5.94 Insights and shortcut Usage](#insights)**
 
-The screenshots show a newer private build with synthetic data. The download includes the [v0.5.89 panel](docs/images/timeline.png) and [offline demo](demo.html). The new interface, weekly reset tracker and Drive sync are private.
+The [public panel](docs/images/timeline.png) and [offline demo](demo.html) are v0.5.89. The tour uses synthetic data to show newer private features, including the weekly reset tracker and Insights. Those features and Drive sync are outside the public download.
 
 [![Private development v0.5.91 · Synthetic data. At 132 user turns the solid panel suggests a handoff. At 163 turns the transparent panel says Prepare handoff.](docs/images/v0.5.91/warnings.webp)](docs/images/v0.5.91/warnings.webp)
 
@@ -37,7 +37,7 @@ The higher percentage drives the reminder. At **70%** I gather the details. At *
 
 ## Feature tour
 
-**Private development v0.5.91 · Synthetic examples**
+**Private preview · v0.5.91 panel and shortcuts · [v0.5.94 Insights](#insights)**
 
 Imagine debugging a map filter that still fails when two filters overlap. The next chat needs the failing example, the last passing test and a place to start. Select any image to see it full size.
 
@@ -92,14 +92,7 @@ The tag `testing` finds three useful commands. Choose `/checkpoint` to prepare t
 
 ### After the handoff
 
-<details>
-<summary><strong>Read the totals across chats</strong></summary>
-
-**Estimates** adds the highest saved reading for each conversation. The totals describe observed text and turns. They cannot establish billable usage, remaining context or a daily allowance.
-
-[![Private development v0.5.91 · Synthetic data. Estimates shows 12 saved conversations, about 284,600 visible tokens and 716 user turns.](docs/images/v0.5.91/estimates.webp)](docs/images/v0.5.91/estimates.webp)
-
-</details>
+[Explore the newer conversation charts](#how-long-are-the-saved-conversations) or expand the sections below for research and backups.
 
 <details>
 <summary><strong>Review handoff outcomes</strong></summary>
@@ -118,6 +111,48 @@ The tracking export includes readings and prompt text. The shortcut export prese
 [![Private development v0.5.91 · Synthetic data. Backups offers separate exports for the shortcut library and tracking data. Private Drive sync is optional.](docs/images/v0.5.91/backups.webp)](docs/images/v0.5.91/backups.webp)
 
 </details>
+
+## Insights
+
+**Private v0.5.94 preview · Synthetic data** — The following charts show a fictional map project. The [public demo](#try-the-demo) stays on v0.5.89.
+
+### Which shortcuts get used most?
+
+Each time a shortcut inserts a prompt into a draft, CLW counts one expansion, even if you never send it. In this example, `/debug` accounts for **104 of 331 expansions** over 30 days. The dashed line marks the daily average. The busiest day had 23 expansions.
+
+[![Shortcut activity over 30 days, with a daily bar chart, color-coded command trends and a lifetime split of 385 ChatGPT and 146 Gemini expansions.](docs/images/v0.5.94/shortcut-activity.png)](docs/images/v0.5.94/shortcut-activity.png)
+
+Switch between **7 days** and **30 days** to compare recent activity. The **Lifetime** panel keeps the full count for the selected shortcuts, along with the platform split and estimated characters saved.
+
+<details>
+<summary><strong>See one shortcut’s Usage panel</strong></summary>
+
+In **Shortcuts**, select `/debug` to see the prompt beside its history. The purple bars match its group color in Insights. Of 144 lifetime uses, 104 fall within the last 30 days and 22 within the last seven.
+
+[![The /debug prompt asks how two map filters interact. Its Usage chart shows 22 expansions in a week, 104 in a month and 144 overall.](docs/images/v0.5.94/shortcut-usage.png)](docs/images/v0.5.94/shortcut-usage.png)
+
+</details>
+
+<details>
+<summary><strong>Compare groups over seven days</strong></summary>
+
+Choose **Groups** and select **Projects &amp; Coding**. Its three commands account for **27 of 77 expansions** that week. The table keeps the other groups visible for comparison. Select **All shortcuts** to return to the full chart.
+
+[![Projects and Coding selected, with 27 expansions across six active days and a peak of nine on December 23.](docs/images/v0.5.94/group-activity.png)](docs/images/v0.5.94/group-activity.png)
+
+[View the same week in a narrow window](docs/images/v0.5.94/narrow.png)
+
+</details>
+
+### How long are the saved conversations?
+
+In this example, **28 of 48 chats** fall below 50,000 estimated visible tokens. A few long chats pull the mean up to about 61,000. The median, about 33,000, better represents a typical chat here.
+
+[![Conversation estimates for 48 saved chats, with a length distribution and breakdowns by session type, model and reasoning effort. Twelve chats have an unknown session type.](docs/images/v0.5.94/conversation-estimates.png)](docs/images/v0.5.94/conversation-estimates.png)
+
+CLW counts each conversation once using its highest saved readings. **Last seen** identifies a picker observation. Missing labels stay **Unknown**. **Export chat totals** saves a numeric summary without prompts or conversation IDs.
+
+The estimates cover visible text and user turns. They cannot tell you how many tokens you used on a given day or how much context remains. ChatGPT’s [weekly allowance](#weekly-reset-tracker) appears separately in the chat panel.
 
 ## Prompt shortcuts
 
@@ -141,7 +176,7 @@ The public extension saves readings and shortcuts in your browser profile. It ne
 
 ## Verification
 
-These checks cover **public v0.5.89**. The v0.5.91 images above illustrate the newer design with simulated browser data.
+These checks cover **public v0.5.89**. The v0.5.91 and v0.5.94 previews above use synthetic data from private builds.
 
 I designed the handoff workflow, asked for groups I could rearrange by topic and tested the changes in Brave. I used AI for implementation, regression tests, documentation and the new icon. One bug was easy to miss. Moving the caret immediately after an expansion could leave the draft correct and the count wrong. [What changed in v0.5.89](docs/ENGINEERING.md)
 
