@@ -6,7 +6,7 @@
 
 **Private development preview · v0.5.91**
 
-The screenshots show a newer private build with synthetic data. The download includes the [v0.5.89 panel](docs/images/timeline.png) and [offline demo](demo.html). The new interface and Drive sync are private.
+The screenshots show a newer private build with synthetic data. The download includes the [v0.5.89 panel](docs/images/timeline.png) and [offline demo](demo.html). The new interface, weekly reset tracker and Drive sync are private.
 
 [![Private development v0.5.91 · Synthetic data. At 132 user turns the solid panel suggests a handoff. At 163 turns the transparent panel says Prepare handoff.](docs/images/v0.5.91/warnings.webp)](docs/images/v0.5.91/warnings.webp)
 
@@ -58,6 +58,16 @@ Adjust the thresholds in **Settings**. At **Prepare**, use **Copy prompt** to re
 [![Private development v0.5.91 · Synthetic data. Handoff readiness offers a continuity check and a verified checkpoint. Settings shows the 70% and 90% thresholds.](docs/images/v0.5.91/handoff.webp)](docs/images/v0.5.91/handoff.webp)
 
 </details>
+
+### Weekly reset tracker
+
+**Private development preview · v0.5.91**
+
+This chat has used **91% of its turn budget**, yet ChatGPT still shows **63% of the weekly allowance left**. The handoff warning applies to this conversation. The violet bar shows how much weekly usage remains across chats.
+
+[![Private development v0.5.91 · Synthetic data. Compact and expanded views show 63% left, a May 22 reset and two banked resets. The gold May 19 notice is a separate public announcement.](docs/images/v0.5.91/reset-tracker.png)](docs/images/v0.5.91/reset-tracker.png)
+
+**Show details** reveals the source and time of the reading. Here, ChatGPT reports two banked resets and a personal reset on May 22. The gold May 19 link is an optional, unofficial public announcement in Central time. It doesn’t confirm a reset for this account.
 
 ### Save the questions worth asking again
 
