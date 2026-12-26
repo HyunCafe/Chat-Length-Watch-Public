@@ -1,8 +1,16 @@
 <p align="center"><img src="Extension/icons/icon128.png" width="68" height="68" alt=""></p>
 <h1 align="center">Chat Length Watch</h1>
 <p align="center"><strong>Know when to pause a long ChatGPT session and capture what worked.</strong></p>
-<p align="center"><strong>Offline demo</strong> &nbsp; · &nbsp; v0.5.89 &nbsp; · &nbsp; Sample data &nbsp; · &nbsp; Planning estimates</p>
-<p align="center"><a href="#try-the-demo">Try the demo</a> &nbsp; · &nbsp; <a href="#research-in-progress">Research</a> &nbsp; · &nbsp; <a href="#prompt-shortcuts">Shortcuts</a> &nbsp; · &nbsp; <a href="#verification">Verification</a></p>
+<p align="center"><strong>Public source and offline demo · v0.5.89</strong></p>
+<p align="center"><a href="#try-the-demo">Try the demo</a> &nbsp; · &nbsp; <a href="#feature-tour">Feature tour</a> &nbsp; · &nbsp; <a href="#prompt-shortcuts">Public shortcuts</a> &nbsp; · &nbsp; <a href="#verification">Verification</a></p>
+
+**Private development preview · v0.5.91**
+
+The screenshots show a newer private build with synthetic data. The download includes the [v0.5.89 panel](docs/images/timeline.png) and [offline demo](demo.html). The new interface and Drive sync are private.
+
+[![Private development v0.5.91 · Synthetic data. At 132 user turns the solid panel suggests a handoff. At 163 turns the transparent panel says Prepare handoff.](docs/images/v0.5.91/warnings.webp)](docs/images/v0.5.91/warnings.webp)
+
+*The same debugging session, 31 turns later. Text has reached just 65% of the plan, but 163 of 180 turns is already 91%. The higher percentage triggers the reminder.*
 
 ## Why I built it
 
@@ -10,13 +18,9 @@ When I debug something in a long chat, the most useful part is rarely the last r
 
 My first version, **Chat Handoff Meter**, reminded me to pause and write a summary. But debugging often means dozens of short exchanges. That's why Chat Length Watch tracks turns alongside text.
 
-![The same chat at 132 and 163 user turns. The solid panel says Consider handoff at 73 percent. The transparent panel says Prepare handoff at 91 percent.](docs/images/timeline.png)
-
-*Extension panels captured offline with generated messages. After 31 new turns, the text estimate is only 65% of the plan. The turn count has already crossed 90%.*
-
 ## Try the demo
 
-Extract the source ZIP and open [demo.html](demo.html) in a browser. No installation, sign-in or API key is needed. The demo uses the [extension's estimator](Extension/core.js) with fictional messages. Everything resets when you reload.
+Choose **Code → Download ZIP** and extract it. Open [demo.html](demo.html) from the extracted folder in your browser. No installation, sign-in or API key is needed. The demo uses the [extension's estimator](Extension/core.js) with fictional messages. Reload to reset the example.
 
 | Try this | Estimated tokens | User turns | Reminder |
 | --- | ---: | ---: | --- |
@@ -31,31 +35,103 @@ The higher percentage drives the reminder. At **70%** I gather the details. At *
 
 **The meter can't see how much context the model retains.** Messages that never loaded may be missing. Edits and alternate replies can inflate a reading.
 
+## Feature tour
+
+**Private development v0.5.91 · Synthetic examples**
+
+Imagine debugging a map filter that still fails when two filters overlap. The next chat needs the failing example, the last passing test and a place to start. Select any image to see it full size.
+
+<details>
+<summary><strong>Why does CLW show 163 turns when only 16 messages are loaded?</strong></summary>
+
+Only the last eight exchanges are on the page. CLW remembers earlier readings, so the total stays at 163 user turns. **Partial history** explains what may still be missing. **Auto** shows which model and effort the page exposes.
+
+[![Private development v0.5.91 · Synthetic data. The history view shows 16 loaded messages out of 163 observed turns. Auto identifies the model and effort from the visible picker.](docs/images/v0.5.91/signals.webp)](docs/images/v0.5.91/signals.webp)
+
+</details>
+
+<details>
+<summary><strong>Set the warnings and verify a handoff</strong></summary>
+
+Adjust the thresholds in **Settings**. At **Prepare**, use **Copy prompt** to request a summary. Check it against the last passing test and save it somewhere you can reopen. **Checkpoint verified** records the turn and time. You keep the summary.
+
+[![Private development v0.5.91 · Synthetic data. Handoff readiness offers a continuity check and a verified checkpoint. Settings shows the 70% and 90% thresholds.](docs/images/v0.5.91/handoff.webp)](docs/images/v0.5.91/handoff.webp)
+
+</details>
+
+### Save the questions worth asking again
+
+I saved the handoff instructions as `/checkpoint` in this example. The Library keeps the command, prompt and tags together. The counter records insertions, including drafts that never get sent. In this build, <kbd>Ctrl</kbd> + <kbd>S</kbd> saves edits across the Library and Groups.
+
+[![Private development v0.5.91 · Synthetic data. The Library shows /checkpoint, a fictional map debugging prompt with tags, a description and 26 uses.](docs/images/v0.5.91/library.webp)](docs/images/v0.5.91/library.webp)
+
+<details>
+<summary><strong>Organize the same nine shortcuts by task</strong></summary>
+
+The **Groups** view keeps the prompt text out of the way. Star a frequent command, move it to a different group or reorder it within its column.
+
+[![Private development v0.5.91 · Synthetic data. Nine shortcuts arranged in Handoffs, Debugging and Documentation, with favorites and ordering controls.](docs/images/v0.5.91/groups.webp)](docs/images/v0.5.91/groups.webp)
+
+</details>
+
+### Find the prompt without remembering its name
+
+The tag `testing` finds three useful commands. Choose `/checkpoint` to prepare the handoff or `/repro` to isolate the failure first.
+
+[![Private development v0.5.91 · Synthetic data. Searching for testing finds /checkpoint, /repro and /edge. The first command is highlighted for insertion.](docs/images/v0.5.91/picker.webp)](docs/images/v0.5.91/picker.webp)
+
+### After the handoff
+
+<details>
+<summary><strong>Read the totals across chats</strong></summary>
+
+**Estimates** adds the highest saved reading for each conversation. The totals describe observed text and turns. They cannot establish billable usage, remaining context or a daily allowance.
+
+[![Private development v0.5.91 · Synthetic data. Estimates shows 12 saved conversations, about 284,600 visible tokens and 716 user turns.](docs/images/v0.5.91/estimates.webp)](docs/images/v0.5.91/estimates.webp)
+
+</details>
+
+<details>
+<summary><strong>Review handoff outcomes</strong></summary>
+
+**Research** is off by default. If you opt in, you can label how a chat ended and compare that outcome with the earlier warning.
+
+[![Private development v0.5.91 · Synthetic data. Handoff research shows local recording switched off and controls to review cases and outcomes.](docs/images/v0.5.91/research.webp)](docs/images/v0.5.91/research.webp)
+
+</details>
+
+<details>
+<summary><strong>Back up readings and shortcuts</strong></summary>
+
+The tracking export includes readings and prompt text. The shortcut export preserves groups, tags, favorites and counts. Keep both unencrypted files private. The optional Drive connection shown here belongs to the private build.
+
+[![Private development v0.5.91 · Synthetic data. Backups offers separate exports for the shortcut library and tracking data. Private Drive sync is optional.](docs/images/v0.5.91/backups.webp)](docs/images/v0.5.91/backups.webp)
+
+</details>
+
+## Prompt shortcuts
+
+**Available in public v0.5.89.** A fresh install starts with one editable shortcut, `/resume`. Browse the [public groups editor](docs/images/groups.png) and [public picker](docs/images/picker.png) to see the interface included here.
+
+In ChatGPT or Gemini, type `//` and press <kbd>Tab</kbd> to browse. <kbd>Enter</kbd> inserts a draft. You decide when to send it. One successful insertion counts once, even if you discard the draft.
+
+[Browser setup, transparent mode and how to undo a trial](docs/TRYING.md)
+
 ## Research in progress
 
 When Chat and Work moved into one picker, I lost a signal the earlier version relied on. A model name alone can't identify the old session type. New observations leave it unknown. Older conversations keep their existing budgets.
 
 I'm testing a practical question. **Would reply timing have given me a useful warning earlier, or just more false alarms?** A long wait can include tool use. I keep timing separate from the two bars while I compare warnings with the points where I needed a handoff. [How I'm evaluating the estimates](docs/ENGINEERING.md)
 
-### Why keep it local?
+### Public build and privacy
 
-I wouldn't want to give a browser extension an API key or send unfinished work to another service just to get a reminder. Local processing means there's no extra account to set up, no API key to leak and no external API call carrying your chat elsewhere.
+The public extension saves readings and shortcuts in your browser profile. It needs no API key or separate CLW account. Optional research is off by default. The site can see a draft as soon as it’s inserted. Backups are unencrypted.
 
-Optional research is off by default. The extension saves readings and shortcuts in your browser profile. The site can see a draft as soon as it's inserted. Backups are unencrypted. [Data and permissions](docs/PRIVACY.md) · [Inspect the manifest](Extension/manifest.json) · [Network and permission checks](Extension/tests/security.test.cjs)
-
-## Prompt shortcuts
-
-I kept writing variations of the same instructions. Saving them helped until I had to remember what I called each one. I kept the alphabetical editor and added editable groups, favorites and an in-chat picker.
-
-![Nine sample prompts grouped by topic with use counts, favorites and reorder controls.](docs/images/groups.png)
-
-*Offline capture with sample prompts and counts. A fresh install starts with one editable shortcut, `/resume`.*
-
-In ChatGPT or Gemini, type `//` and press <kbd>Tab</kbd> to browse. <kbd>Enter</kbd> inserts a draft. You decide when to send it. One successful insertion counts once, even if you discard the draft.
-
-[See the picker, transparent mode, browser setup and how to undo a trial](docs/TRYING.md)
+[Data and permissions](docs/PRIVACY.md) · [Inspect the manifest](Extension/manifest.json) · [Network and permission checks](Extension/tests/security.test.cjs)
 
 ## Verification
+
+These checks cover **public v0.5.89**. The v0.5.91 images above illustrate the newer design with simulated browser data.
 
 I designed the handoff workflow, asked for groups I could rearrange by topic and tested the changes in Brave. I used AI for implementation, regression tests, documentation and the new icon. One bug was easy to miss. Moving the caret immediately after an expansion could leave the draft correct and the count wrong. [What changed in v0.5.89](docs/ENGINEERING.md)
 
