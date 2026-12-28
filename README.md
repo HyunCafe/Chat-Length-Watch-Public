@@ -4,9 +4,9 @@
 <p align="center"><strong>Public source and offline demo · v0.5.89</strong></p>
 <p align="center"><a href="#try-the-demo">Try the demo</a> &nbsp; · &nbsp; <a href="#feature-tour">Feature tour</a> &nbsp; · &nbsp; <a href="#insights">Insights preview</a> &nbsp; · &nbsp; <a href="#prompt-shortcuts">Public shortcuts</a> &nbsp; · &nbsp; <a href="#verification">Verification</a></p>
 
-**Private development preview · [v0.5.94 Insights and shortcut Usage](#insights)**
+**[New in the v0.5.97 tour](#save-a-shortcut-where-it-belongs)** · Save a prompt in its group, find it from chat and check [how often you use it](#insights).
 
-The [public panel](docs/images/timeline.png) and [offline demo](demo.html) are v0.5.89. The tour uses synthetic data to show newer private features, including the weekly reset tracker and Insights. Those features and Drive sync are outside the public download.
+The [public panel](docs/images/timeline.png), source and [offline demo](demo.html) remain at **v0.5.89**. The product tour shows the newer private build with fictional data. Weekly usage, Insights, encrypted backups and Drive sync are outside the public download.
 
 [![Private development v0.5.91 · Synthetic data. At 132 user turns the solid panel suggests a handoff. At 163 turns the transparent panel says Prepare handoff.](docs/images/v0.5.91/warnings.webp)](docs/images/v0.5.91/warnings.webp)
 
@@ -37,7 +37,7 @@ The higher percentage drives the reminder. At **70%** I gather the details. At *
 
 ## Feature tour
 
-**Private preview · v0.5.91 panel and shortcuts · [v0.5.94 Insights](#insights)**
+**Private build · [v0.5.97 shortcuts](#save-a-shortcut-where-it-belongs) and [Insights](#insights)** · Earlier panel examples are from v0.5.91.
 
 Imagine debugging a map filter that still fails when two filters overlap. The next chat needs the failing example, the last passing test and a place to start. Select any image to see it full size.
 
@@ -69,24 +69,46 @@ This chat has used **91% of its turn budget**, yet ChatGPT still shows **63% of 
 
 **Show details** reveals the source and time of the reading. Here, ChatGPT reports two banked resets and a personal reset on May 22. The gold May 19 link is an optional, unofficial public announcement in Central time. It doesn’t confirm a reset for this account.
 
-### Save the questions worth asking again
+### Save a shortcut where it belongs
 
-I saved the handoff instructions as `/checkpoint` in this example. The Library keeps the command, prompt and tags together. The counter records insertions, including drafts that never get sent. In this build, <kbd>Ctrl</kbd> + <kbd>S</kbd> saves edits across the Library and Groups.
+When a test fails, I often ask for the smallest example that reproduces the bug. I can save that request once and type `/verify` the next time it happens.
 
-[![Private development v0.5.91 · Synthetic data. The Library shows /checkpoint, a fictional map debugging prompt with tags, a description and 26 uses.](docs/images/v0.5.91/library.webp)](docs/images/v0.5.91/library.webp)
+1. In **Shortcuts → Groups**, choose **New shortcut** under **Projects & Coding**. The group is already selected.
+2. Type `/verify` and the prompt. Add a star if you want it in Favorites.
+3. Choose **Save shortcut**. In a chat, type `/verify` and press **Tab** to insert the prompt. Review it before sending.
+
+[![Saving /verify to Projects & Coding. The command, group, prompt, optional details and Save shortcut share one form.](docs/images/v0.5.97/new-shortcut.webp)](docs/images/v0.5.97/new-shortcut.webp)
 
 <details>
-<summary><strong>Organize the same nine shortcuts by task</strong></summary>
+<summary><strong>Start from a chat</strong></summary>
 
-The **Groups** view keeps the prompt text out of the way. Star a frequent command, move it to a different group or reorder it within its column.
+Use **New shortcut** on the monitor or in the picker. The editor opens in a separate tab and leaves the draft in place.
 
-[![Private development v0.5.91 · Synthetic data. Nine shortcuts arranged in Handoffs, Debugging and Documentation, with favorites and ordering controls.](docs/images/v0.5.91/groups.webp)](docs/images/v0.5.91/groups.webp)
+<img src="docs/images/v0.5.97/chat.webp" width="360" alt="The compact conversation panel shows 33% of the planning budget used, partial history and links to Shortcuts and New shortcut.">
+
+</details>
+
+<details>
+<summary><strong>Browse by task or move a shortcut</strong></summary>
+
+Each group has its own **New shortcut** button. Clear the search and choose **Manual order** to drag a shortcut between groups.
+
+[![Twelve example shortcuts in four columns. Each group has its own New shortcut action.](docs/images/v0.5.97/groups.webp)](docs/images/v0.5.97/groups.webp)
+
+</details>
+
+<details>
+<summary><strong>Find a prompt and read its count</strong></summary>
+
+Search for a command, a phrase or a tag. Selecting `/clarify` shows its eight lifetime uses. The count belongs to that command. Four of those uses were in the last seven days.
+
+[![The selected /clarify command has eight lifetime uses, including four in the last seven days. Group and tags appear above Usage.](docs/images/v0.5.97/library.webp)](docs/images/v0.5.97/library.webp)
 
 </details>
 
 ### Find the prompt without remembering its name
 
-The tag `testing` finds three useful commands. Choose `/checkpoint` to prepare the handoff or `/repro` to isolate the failure first.
+In this earlier picker example, the tag `testing` finds three useful commands. Choose `/checkpoint` to prepare the handoff or `/repro` to isolate the failure first.
 
 [![Private development v0.5.91 · Synthetic data. Searching for testing finds /checkpoint, /repro and /edge. The first command is highlighted for insertion.](docs/images/v0.5.91/picker.webp)](docs/images/v0.5.91/picker.webp)
 
@@ -97,46 +119,33 @@ The tag `testing` finds three useful commands. Choose `/checkpoint` to prepare t
 <details>
 <summary><strong>Review handoff outcomes</strong></summary>
 
-**Research** is off by default. If you opt in, you can label how a chat ended and compare that outcome with the earlier warning.
+Open **Insights → Research** to review handoff outcomes. Recording is off by default. If you opt in, you can label how a chat ended and compare that outcome with the earlier warning.
 
-[![Private development v0.5.91 · Synthetic data. Handoff research shows local recording switched off and controls to review cases and outcomes.](docs/images/v0.5.91/research.webp)](docs/images/v0.5.91/research.webp)
+[![Insights with Research selected. Local recording is off. The page explains which information it would record.](docs/images/v0.5.97/research.webp)](docs/images/v0.5.97/research.webp)
 
 </details>
 
 <details>
 <summary><strong>Back up readings and shortcuts</strong></summary>
 
-The tracking export includes readings and prompt text. The shortcut export preserves groups, tags, favorites and counts. Keep both unencrypted files private. The optional Drive connection shown here belongs to the private build.
-
-[![Private development v0.5.91 · Synthetic data. Backups offers separate exports for the shortcut library and tracking data. Private Drive sync is optional.](docs/images/v0.5.91/backups.webp)](docs/images/v0.5.91/backups.webp)
+In v0.5.97, **Data & Sync** shows connection status and **Sync now** alongside backup and restore. One encrypted backup covers a browser profile. Keep the password separate. The [public build](#public-build-and-privacy) still uses unencrypted exports.
 
 </details>
 
 ## Insights
 
-**Private v0.5.94 preview · Synthetic data** — The following charts show a fictional map project. The [public demo](#try-the-demo) stays on v0.5.89.
+**Private v0.5.97 · Synthetic data** · Choose **Shortcut activity**, **Conversation estimates** or **Research**. Each view shows its own actions.
 
 ### Which shortcuts get used most?
 
-Each time a shortcut inserts a prompt into a draft, CLW counts one expansion, even if you never send it. In this example, `/debug` accounts for **104 of 331 expansions** over 30 days. The dashed line marks the daily average. The busiest day had 23 expansions.
+In this example, `/quiz` accounts for **12 of 50 expansions** over 30 days. Every successful insertion counts once, even if the draft is discarded. Switch to **7 days** to focus on recent activity. The **Lifetime** total keeps the full count.
 
-[![Shortcut activity over 30 days, with a daily bar chart, color-coded command trends and a lifetime split of 385 ChatGPT and 146 Gemini expansions.](docs/images/v0.5.94/shortcut-activity.png)](docs/images/v0.5.94/shortcut-activity.png)
-
-Switch between **7 days** and **30 days** to compare recent activity. The **Lifetime** panel keeps the full count for the selected shortcuts, along with the platform split and estimated characters saved.
-
-<details>
-<summary><strong>See one shortcut’s Usage panel</strong></summary>
-
-In **Shortcuts**, select `/debug` to see the prompt beside its history. The purple bars match its group color in Insights. Of 144 lifetime uses, 104 fall within the last 30 days and 22 within the last seven.
-
-[![The /debug prompt asks how two map filters interact. Its Usage chart shows 22 expansions in a week, 104 in a month and 144 overall.](docs/images/v0.5.94/shortcut-usage.png)](docs/images/v0.5.94/shortcut-usage.png)
-
-</details>
+[![Shortcut activity over 30 days. The most used prompt is /quiz, with 12 of the 50 expansions.](docs/images/v0.5.97/insight.webp)](docs/images/v0.5.97/insight.webp)
 
 <details>
 <summary><strong>Compare groups over seven days</strong></summary>
 
-Choose **Groups** and select **Projects &amp; Coding**. Its three commands account for **27 of 77 expansions** that week. The table keeps the other groups visible for comparison. Select **All shortcuts** to return to the full chart.
+In this earlier v0.5.94 example, choose **Groups** and select **Projects &amp; Coding**. Its three commands account for **27 of 77 expansions** that week. The table keeps the other groups visible for comparison. Select **All shortcuts** to return to the full chart.
 
 [![Projects and Coding selected, with 27 expansions across six active days and a peak of nine on December 23.](docs/images/v0.5.94/group-activity.png)](docs/images/v0.5.94/group-activity.png)
 
@@ -146,9 +155,9 @@ Choose **Groups** and select **Projects &amp; Coding**. Its three commands accou
 
 ### How long are the saved conversations?
 
-In this example, **28 of 48 chats** fall below 50,000 estimated visible tokens. A few long chats pull the mean up to about 61,000. The median, about 33,000, better represents a typical chat here.
+Of the 32 sample chats, **18** have fewer than 50,000 estimated visible tokens. A few long chats raise the mean to about 50,800. The median is about 39,000.
 
-[![Conversation estimates for 48 saved chats, with a length distribution and breakdowns by session type, model and reasoning effort. Twelve chats have an unknown session type.](docs/images/v0.5.94/conversation-estimates.png)](docs/images/v0.5.94/conversation-estimates.png)
+[![Conversation estimates for 32 sample chats, grouped by length, session type, model and reasoning effort. Export chat totals is above the chart.](docs/images/v0.5.97/estimates.webp)](docs/images/v0.5.97/estimates.webp)
 
 CLW counts each conversation once using its highest saved readings. **Last seen** identifies a picker observation. Missing labels stay **Unknown**. **Export chat totals** saves a numeric summary without prompts or conversation IDs.
 
@@ -176,7 +185,7 @@ The public extension saves readings and shortcuts in your browser profile. It ne
 
 ## Verification
 
-These checks cover **public v0.5.89**. The v0.5.91 and v0.5.94 previews above use synthetic data from private builds.
+These checks cover **public v0.5.89**. The private tour uses synthetic data. The v0.5.97 update and sync passed on four browser installations across three Windows environments. That result applies to the private build only.
 
 I designed the handoff workflow, asked for groups I could rearrange by topic and tested the changes in Brave. I used AI for implementation, regression tests, documentation and the new icon. One bug was easy to miss. Moving the caret immediately after an expansion could leave the draft correct and the count wrong. [What changed in v0.5.89](docs/ENGINEERING.md)
 
