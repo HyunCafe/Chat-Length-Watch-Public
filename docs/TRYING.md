@@ -2,6 +2,8 @@
 
 [Back to the demo](../README.md) · [Data and permissions](PRIVACY.md)
 
+This guide covers the **v0.5.89 public source and demo**. The [v0.5.97 screenshot tour](../README.md#save-a-shortcut-where-it-belongs) shows the private build.
+
 These are optional instructions for evaluating the unpacked source. The offline demo needs no extension permissions. The steps below require access to the chat site. This exact source snapshot still needs a fresh-profile check on the live sites.
 
 ## Install
